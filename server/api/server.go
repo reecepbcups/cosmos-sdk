@@ -78,7 +78,7 @@ func New(clientCtx client.Context, logger log.Logger, grpcSrv *grpc.Server) *Ser
 		ClientCtx: clientCtx,
 		GRPCGatewayRouter: runtime.NewServeMux(
 			// Custom marshaler option is required for gogo proto
-			runtime.WithMarshalerOption(runtime.MIMEWildcard, marshalerOption),
+			runtime.WithMarshalerOption(runtime.MIMEWildcard, newGatewayMarshaler(marshalerOption)),
 
 			// This is necessary to get error details properly
 			// marshaled in unary requests.
